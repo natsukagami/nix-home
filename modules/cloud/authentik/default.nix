@@ -21,8 +21,8 @@ let
     };
     authentik = mkImage {
       imageName = "ghcr.io/goauthentik/server";
-      finalImageTag = "2026.8.1";
-      imageDigest = "sha256:9d605ed569ff9f39146be39da93714b2acf19072acc4ab0f0e2f2d81be88cdce";
+      finalImageTag = "2026.8.7";
+      imageDigest = "sha256:1675a017c46ba7f4f15333aeafeeb64538c581673bcbcd36af872cdf7de4e7f7";
     };
   };
   authentikEnv = pkgs.writeText "authentik.env" ''
