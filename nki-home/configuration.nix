@@ -54,6 +54,8 @@ in
     {
       # Kernel
       boot.kernelPackages = pkgs.linuxKernel.packages.linux_zen;
+      # Memtest86+ as a boot entry.
+      boot.loader.systemd-boot.memtest86.enable = true;
 
       ## Encryption
       # Kernel modules needed for mounting USB VFAT devices in initrd stage
