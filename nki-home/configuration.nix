@@ -407,5 +407,26 @@ in
         };
       };
     }
+
+    # kanji-drill
+    (
+      let
+        port = 49751;
+      in
+      {
+        services.kanji-drill = {
+          enable = true;
+          port = port;
+          rpId = "drill.kagamipc.dtth.space";
+          settings.http.session_secret_file = "${config.services.kanji-drill.dataDir}/session.secret";
+        };
+        nki.nginx.hosts."drill" = {
+          locations."/" = {
+            proxyPass = "http://127.0.0.1:${builtins.toString port}";
+            proxyWebsockets = true;
+          };
+        };
+      }
+    )
   ];
 }

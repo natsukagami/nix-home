@@ -52,6 +52,7 @@
     tranquil.url = "git+https://tangled.org/tranquil.farm/tranquil-pds"; # atproto PDS
     tranquil.inputs.nixpkgs.follows = "nixpkgs-unstable";
     dtth-headscale-api.url = "git+ssh://gitea@git.dtth.ch/nki/dtth-headscale-api";
+    kanji-drill.url = "git+ssh://gitea@git.dtth.ch/nki/kanji-drill";
     ss.url = "github:abap34/ss";
     ss.inputs.nixpkgs.follows = "nixpkgs-unstable";
 
@@ -272,6 +273,7 @@
             osuStable
             aagl
             inputs.dtth-headscale-api.nixosModules.default
+            inputs.kanji-drill.nixosModules.default
           ];
         };
         # yoga g8 configuration

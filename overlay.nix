@@ -176,6 +176,7 @@ in
   inputs.rust-overlay.overlays.default
   inputs.niri.overlays.niri
   inputs.dtth-headscale-api.overlays.default
+  inputs.kanji-drill.overlays.default
 
   overlay-unstable
   overlay-needs-unstable
