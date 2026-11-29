@@ -322,6 +322,7 @@
             inputs.youmubot.nixosModules.default
             inputs.secrets.nixosModules.nki-personal-do
             inputs.tranquil.nixosModules.default
+            inputs.kanji-drill.nixosModules.default
           ];
         };
 

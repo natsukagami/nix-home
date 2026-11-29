@@ -37,6 +37,7 @@
     ./grist.nix
     ./renovate.nix
     ./tranquil.nix
+    ./kanji-drill.nix
   ];
 
   system.stateVersion = "21.11";
