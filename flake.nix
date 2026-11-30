@@ -273,7 +273,6 @@
             osuStable
             aagl
             inputs.dtth-headscale-api.nixosModules.default
-            inputs.kanji-drill.nixosModules.default
           ];
         };
         # yoga g8 configuration
