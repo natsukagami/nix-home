@@ -53,16 +53,16 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1794689890,
-        "narHash": "sha256-PAMElavwXxI7XJoqTIrT2OFy3W9DS8Z5XoA0rFNzpUw=",
+        "lastModified": 1796066046,
+        "narHash": "sha256-W1IB6oMaFn3OBUkw6zX3JXIj3s8ySAdZVgIOuwdLrDo=",
         "owner": "famedly",
         "repo": "conduit",
-        "rev": "d6e667a25ba40ed708b2de24ef3980609506d80a",
+        "rev": "85104f68d66a1e7542da784acfd7782870906039",
         "type": "gitlab"
       },
       "original": {
         "owner": "famedly",
-        "ref": "v0.10.17",
+        "ref": "v0.10.18",
         "repo": "conduit",
         "type": "gitlab"
       }
@@ -674,11 +674,11 @@
         "nixpkgs": "nixpkgs_6"
       },
       "locked": {
-        "lastModified": 1796013965,
-        "narHash": "sha256-nZSFsokC5wcIyyhoHtriYLLB5mG5JwRekG/sSa4zgkg=",
+        "lastModified": 1796056966,
+        "narHash": "sha256-Tua0ntLkKJZ6JGqWf2KznL13QN63XUIDxPyg3tjAqHQ=",
         "ref": "refs/heads/master",
-        "rev": "a5c620f703331def051a3cd0f6350e0f1843c625",
-        "revCount": 218,
+        "rev": "33a66b673df41864e803bedf3ea25746e460c1c5",
+        "revCount": 222,
         "type": "git",
         "url": "ssh://gitea@git.dtth.ch/nki/kanji-drill"
       },
