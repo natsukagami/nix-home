@@ -674,11 +674,11 @@
         "nixpkgs": "nixpkgs_6"
       },
       "locked": {
-        "lastModified": 1796056966,
-        "narHash": "sha256-Tua0ntLkKJZ6JGqWf2KznL13QN63XUIDxPyg3tjAqHQ=",
+        "lastModified": 1796259937,
+        "narHash": "sha256-VAupWogB3UbnPFnWUW1oNcR4hSb4hCxAnFe+/2TwSlw=",
         "ref": "refs/heads/master",
-        "rev": "33a66b673df41864e803bedf3ea25746e460c1c5",
-        "revCount": 222,
+        "rev": "8a7485f888148a6dcafe624126d2761f3bea114f",
+        "revCount": 227,
         "type": "git",
         "url": "ssh://gitea@git.dtth.ch/nki/kanji-drill"
       },
