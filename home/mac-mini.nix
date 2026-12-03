@@ -22,6 +22,8 @@
       pkgs.tailscale
       # For rbw, which is the SSH agent when logged in over SSH
       pkgs.pinentry-curses
+      # For podman
+      pkgs.docker-compose
     ];
 
   home.file.".latexmkrc".text = ''
