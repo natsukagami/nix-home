@@ -106,10 +106,11 @@ let
           }
       );
 
-    hhkb =
+    keyboards =
       { pkgs, ... }:
-      mkIf cfg.hardware.hhkb.enable {
+      mkIf cfg.hardware.keyboards.enable {
         services.udev.packages = [
+          pkgs.keychron-udev-rules
           (pkgs.writeTextDir "/etc/udev/rules.d/50-hhkb.rules" ''
             KERNEL=="hidraw*", ATTRS{idVendor}=="04fe", MODE="0666"
           '')
@@ -230,7 +231,7 @@ in
     graphics
     wlr
     logitech
-    hhkb
+    keyboards
     kwallet
     virtualisation
     accounts
@@ -258,9 +259,9 @@ in
         description = "Enable the logitech modules";
         default = true;
       };
-      hhkb.enable = mkOption {
+      keyboards.enable = mkOption {
         type = types.bool;
-        description = "Enable the hhkb modules";
+        description = "Enable the keyboard modules";
         default = true;
       };
     };
