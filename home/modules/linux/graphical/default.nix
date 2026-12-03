@@ -127,7 +127,7 @@ in
         anki-bin
 
         # Chat stuff
-        telegram-desktop
+        # telegram-desktop
         karere
         slack
         zoom-us
