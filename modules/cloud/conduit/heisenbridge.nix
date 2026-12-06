@@ -6,7 +6,6 @@
 }:
 let
   cfg = config.cloud.conduit.heisenbridge;
-  cfgConduit = config.cloud.conduit;
 in
 with lib;
 {
@@ -46,7 +45,7 @@ with lib;
       systemd.services.heisenbridge = {
         description = "Matrix<->IRC bridge";
         requires = [
-          "matrix-conduit-nkagami.service"
+          "continuwuity.service"
           "matrix-synapse.service"
         ]; # So the registration file can be used by Synapse
         wantedBy = [ "multi-user.target" ];

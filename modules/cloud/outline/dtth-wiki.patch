@@ -27,21 +27,21 @@ diff --git a/server/routes/app.ts b/server/routes/app.ts
 index 532fc2309..9acf87817 100644
 --- a/server/routes/app.ts
 +++ b/server/routes/app.ts
-@@ -54,7 +54,7 @@ export const renderApp = async (
+@@ -165,7 +165,7 @@ export const renderApp = async (
  ) => {
    const {
      title = env.APP_NAME,
--    description = "A modern team knowledge base for your internal documentation, product specs, support answers, meeting notes, onboarding, &amp; more…",
+-    description = "A modern team knowledge base for your internal documentation, product specs, support answers, meeting notes, onboarding, & more…",
 +    description = "The DTTH-maintained Wiki for DTTH members.",
      canonical = "",
    } = options;
  
 diff --git a/vite.config.ts b/vite.config.ts
 index f6a2f3d21..69c492b3d 100644
---- a/vite.config.ts
-+++ b/vite.config.ts
-@@ -53,8 +53,8 @@ export default () => {
-           },
+--- a/vite.config.mts
++++ b/vite.config.mts
+@@ -132,8 +132,8 @@ export default () => {
+           ],
          },
          manifest: {
 -          name: "Outline",

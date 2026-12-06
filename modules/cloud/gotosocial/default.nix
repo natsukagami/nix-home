@@ -94,9 +94,8 @@ in
         media-emoji-local-max-size =
           256 * 1024 # bytes
         ;
-        media-remote-cache-days = 7;
-        media-cleanup-from = "00:00";
-        media-cleanup-every = "24h";
+        media-remote-cache-duration = "7 days";
+        media-cleanup-cron = "0 0 * * *";
         # OIDC
         oidc-enabled = true;
         oidc-idp-name = "DTTH";

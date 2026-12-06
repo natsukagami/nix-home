@@ -4,6 +4,63 @@
   lib,
   ...
 }:
+let
+  conduitModule =
+    { pkgs, config, ... }:
+    let
+      host = "m.nkagami.me";
+      port = 6167;
+    in
+    {
+      # Conduit
+      cloud.traefik.hosts.matrix-continuwuity = {
+        inherit host port;
+        noCloudflare = true;
+      };
+      services.matrix-continuwuity = {
+        enable = true;
+        settings = {
+          global = {
+            server_name = host;
+            address = [
+              "127.0.0.1"
+              "::1"
+            ];
+            port = [ port ];
+            new_user_displayname_suffix = "";
+            allow_registration = false;
+            well_known.server = "${host}:443";
+            well_known.client = "https://${host}";
+
+            experiments = {
+              msc3814 = true; # dehydrated devices
+              msc4174 = true; # Web push
+            };
+          };
+        };
+      };
+      systemd.services.continuwuity.serviceConfig.BindPaths = [
+        "/mnt/data/continuwuity:${config.services.matrix-continuwuity.settings.global.database_path}"
+      ];
+      sops.secrets.heisenbridge = {
+        owner = "heisenbridge";
+      };
+      # cloud.conduit.enable = true;
+      # cloud.conduit.instances = {
+      #   "nkagami" = {
+      #     host = "m.nkagami.me";
+      #     port = 6167;
+      #     well-known_port = 6168;
+      #     noCloudflare = true;
+      #   };
+      # };
+      cloud.conduit.heisenbridge = {
+        enable = true;
+        appserviceFile = config.sops.secrets.heisenbridge.path;
+        homeserver = "https://m.nkagami.me";
+      };
+    };
+in
 {
   imports = [
     ./hardware-configuration.nix
@@ -15,8 +72,9 @@
     ../modules/cloud/traefik
     ../modules/cloud/bitwarden
     ../modules/cloud/mail
-    ../modules/cloud/conduit
+    ../modules/cloud/conduit/heisenbridge.nix
     ../modules/cloud/gotosocial
+    conduitModule
 
     # Encrypted DNS
     ../modules/services/edns
@@ -153,25 +211,6 @@
 
   # Arion
   virtualisation.arion.backend = "docker";
-
-  # Conduit
-  sops.secrets.heisenbridge = {
-    owner = "heisenbridge";
-  };
-  cloud.conduit.enable = true;
-  cloud.conduit.instances = {
-    "nkagami" = {
-      host = "m.nkagami.me";
-      port = 6167;
-      well-known_port = 6168;
-      noCloudflare = true;
-    };
-  };
-  cloud.conduit.heisenbridge = {
-    enable = true;
-    appserviceFile = config.sops.secrets.heisenbridge.path;
-    homeserver = "https://m.nkagami.me";
-  };
 
   # Navidrome back to the PC
   cloud.traefik.hosts.navidrome = {
