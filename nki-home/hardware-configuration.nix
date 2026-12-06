@@ -98,7 +98,7 @@ in
   hardware.firmware = [ pkgs.rtl8761b-firmware ];
 
   nixpkgs.config.rocmSupport = true;
-  # Narrow aotriton to this host's GPU while upstream Hydra fails on aotriton-0.13b (log limit exceeded).
+  # Narrow aotriton and torch to this host's GPU while upstream Hydra fails on aotriton-0.13b (log limit exceeded).
   nixpkgs.overlays = [
     (final: prev: {
       rocmPackages = prev.rocmPackages.overrideScope (
@@ -108,6 +108,13 @@ in
           };
         }
       );
+      pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+        (finalPython: prevPython: {
+          torch = prevPython.torch.override {
+            gpuTargets = [ "gfx1201" ];
+          };
+        })
+      ];
     })
   ];
   hardware.graphics.extraPackages = [
