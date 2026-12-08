@@ -7,6 +7,7 @@
 }:
 let
   cfg = config.programs.my-niri;
+  windowGap = 16;
 
   sh = config.lib.niri.actions.spawn "sh" "-c";
   # playerctl = lib.getExe pkgs.playerctl;
@@ -212,7 +213,7 @@ in
 
       layout = {
         background-color = "transparent";
-        gaps = 16;
+        gaps = windowGap;
         preset-column-widths = [
           { proportion = 1. / 3.; }
           { proportion = 1. / 2.; }
@@ -341,6 +342,26 @@ in
             { title = "Extension: .*Bitwarden.*"; }
             { app-id = "Rofi"; }
           ];
+        }
+
+        # Limusic
+        {
+          matches = [ { app-id = "^limusic-app$"; } ];
+          open-on-workspace = cfg.workspaces."90-music".name;
+        }
+        {
+          matches = [
+            {
+              app-id = "^limusic-app$";
+              title = "^Limusic Mini Player$";
+            }
+          ];
+          open-floating = true;
+          default-floating-position = {
+            x = windowGap;
+            y = windowGap;
+            relative-to = "top-right";
+          };
         }
 
         # xwaylandvideobridge
