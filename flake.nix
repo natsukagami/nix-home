@@ -347,7 +347,7 @@
             inherit (pkgs) nki-kakoune;
           }
           // lib.optionalAttrs (system == "x86_64-linux") {
-            inherit (pkgs) openconnect-epfl;
+            inherit (pkgs) openconnect-epfl limusic;
             deploy-rs = deploy-rs.packages.${system}.default;
           };
 

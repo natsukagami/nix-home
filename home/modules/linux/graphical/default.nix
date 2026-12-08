@@ -119,6 +119,7 @@ in
         audacity
         vlc
         spotify
+        limusic
 
         # unstable.zotero
         libreoffice
