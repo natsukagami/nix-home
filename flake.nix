@@ -284,8 +284,8 @@
               { ... }:
               {
                 # Sets up secure boot
-                boot.loader.systemd-boot.enable = lib.mkForce false;
                 common.linux.secureBoot.enable = true;
+                common.linux.secureBoot.enableMeasuredBoot = true;
               }
             )
           ];
