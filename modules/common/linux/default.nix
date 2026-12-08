@@ -570,6 +570,18 @@ in
     # Trust my own cert
     security.pki.certificateFiles = [ ../../../nki-home/cert.pem ];
 
+    # Disable kded6's gtkconfig module (from kde-gtk-config, which plasma6.nix
+    # puts in requiredPackages so excludePackages cannot remove it). Home
+    # Manager + DMS manage GTK theming, and when kded6 is D-Bus-activated
+    # outside Plasma (e.g. via Dolphin/Okular), gtkconfig conflicts with Home
+    # Manager's read-only gtk-3.0/settings.ini symlink, causing GTK3 to unload
+    # libcolorreload-gtk-module.so with an active GFileMonitor on colors.css
+    # and segfaulting all running GTK3 apps simultaneously.
+    environment.etc."xdg/kded6rc".text = ''
+      [Module-gtkconfig][$i]
+      autoload=false
+    '';
+
     systemd.user.services.orca.wantedBy = lib.mkForce [ ]; # Temp fix for https://github.com/NixOS/nixpkgs/issues/462935
   };
 }

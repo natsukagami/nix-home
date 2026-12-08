@@ -2,6 +2,7 @@
   pkgs,
   lib,
   config,
+  osConfig ? { },
   ...
 }:
 with lib;
@@ -310,7 +311,12 @@ in
       gtk-sound-theme-name="ocean"
       gtk-icon-theme-name="breeze"
     '';
-    gtk.gtk3.extraConfig.gtk-im-module = "fcitx";
+    gtk.gtk3.extraConfig = {
+      gtk-im-module = "fcitx";
+    }
+    // lib.optionalAttrs (osConfig.services.desktopManager.plasma6.enable or false) {
+      gtk-modules = "colorreload-gtk-module";
+    };
     gtk.gtk4.extraConfig.gtk-im-module = "fcitx";
     ## Qt
     qt.enable = true;
