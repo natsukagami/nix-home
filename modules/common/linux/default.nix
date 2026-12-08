@@ -296,6 +296,11 @@ in
               description = "Require this interface to be connected for network-online.target";
               default = false;
             };
+            options.routeMetric = mkOption {
+              type = types.nullOr types.int;
+              description = "Route metric for DHCPv4 and IPv6 RA (lower is preferred)";
+              default = null;
+            };
           }
         );
         description = "Network configuration";
@@ -408,11 +413,18 @@ in
         BandModifier6GHz = "1";
       };
     };
-    systemd.network.networks = builtins.mapAttrs (name: cfg: {
-      matchConfig.Name = cfg.match;
-      networkConfig.DHCP = "yes";
-      linkConfig.RequiredForOnline = if cfg.isRequired then "yes" else "no";
-    }) cfg.networking.networks;
+    systemd.network.networks = builtins.mapAttrs (
+      name: cfg:
+      {
+        matchConfig.Name = cfg.match;
+        networkConfig.DHCP = "yes";
+        linkConfig.RequiredForOnline = if cfg.isRequired then "yes" else "no";
+      }
+      // lib.optionalAttrs (cfg.routeMetric != null) {
+        dhcpV4Config.RouteMetric = cfg.routeMetric;
+        ipv6AcceptRAConfig.RouteMetric = cfg.routeMetric;
+      }
+    ) cfg.networking.networks;
     # Leave DNS to systemd-resolved
     services.resolved = {
       enable = true;

@@ -83,10 +83,14 @@ in
         hostname = "kagamiPC"; # Define your hostname.
         networks = {
           "10-wired" = {
-            match = "enp*";
+            match = "en*";
             isRequired = true;
+            routeMetric = 100;
           };
-          "20-wireless".match = "wlan*";
+          "20-wireless" = {
+            match = "wlan*";
+            routeMetric = 600;
+          };
         };
         dnsServers = [ "127.0.0.1" ];
       };

@@ -88,8 +88,16 @@
   # Networking
   common.linux.networking = {
     hostname = "nki-yoga-g8";
-    networks."10-wired".match = "enp*";
-    networks."20-wireless".match = "wlan*";
+    networks = {
+      "10-wired" = {
+        match = "en*";
+        routeMetric = 100;
+      };
+      "20-wireless" = {
+        match = "wlan*";
+        routeMetric = 600;
+      };
+    };
     dnsServers = [ "127.0.0.1" ];
   };
   nki.services.edns.enable = true;
