@@ -13,6 +13,10 @@ in
   };
   config = lib.mkIf cfg.enable {
     sops.defaultSopsFile = cfg.file;
-    sops.age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+    sops.age = {
+      keyFile = "/var/lib/sops-nix/keys.txt";
+      generateKey = true;
+      sshKeyPaths = [ ];
+    };
   };
 }
