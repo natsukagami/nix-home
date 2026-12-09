@@ -355,6 +355,10 @@
             deploy-rs = deploy-rs.apps.${system}.default;
           };
 
+          devShells.default = pkgs.mkShell {
+            buildInputs = [ pkgs.sops ];
+          };
+
           formatter = pkgs.nixfmt-tree;
 
           checks = deploy-rs.lib.${system}.deployChecks deploy-config;
