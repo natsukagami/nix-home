@@ -356,7 +356,10 @@
           };
 
           devShells.default = pkgs.mkShell {
-            buildInputs = [ pkgs.sops ];
+            buildInputs = [
+              pkgs.sops
+              pkgs.age
+            ];
           };
 
           formatter = pkgs.nixfmt-tree;
