@@ -48,7 +48,7 @@ in
         local_timeline = true;
         default_visibility = "public";
 
-        open_registration = true;
+        open_registration = false;
         disable_password_auth = true;
         max_blogs = 5;
         user_invites = "admin";

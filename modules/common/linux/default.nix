@@ -112,7 +112,11 @@ let
         services.udev.packages = [
           pkgs.keychron-udev-rules
           (pkgs.writeTextDir "/etc/udev/rules.d/50-hhkb.rules" ''
-            KERNEL=="hidraw*", ATTRS{idVendor}=="04fe", MODE="0666"
+            KERNEL=="hidraw*", ATTRS{idVendor}=="04fe", MODE="0660", GROUP="input"
+          '')
+          (pkgs.writeTextDir "/etc/udev/rules.d/69-sayodevice.rules" ''
+            SUBSYSTEM=="hidraw", ATTRS{idVendor}=="8089", MODE="0660", GROUP="input", TAG+="uaccess"
+            SUBSYSTEM=="usb", ATTR{idVendor}=="8089", MODE="0660", GROUP="input", TAG+="uaccess"
           '')
         ];
       };
