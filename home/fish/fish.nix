@@ -198,7 +198,7 @@ in
       atc = {
         wraps = "atc";
         body = ''
-          fish_add_path -P -p ${lib.makeBinPath [ pkgs.jdk ]}
+          fish_add_path -P -pm ${lib.makeBinPath [ pkgs.jdk ]}
           fish_add_path -P -a (string split ":" ${
             lib.makeBinPath [
               pkgs.claude-code
