@@ -102,17 +102,6 @@ builtins.map kakounePlugin [
       sha256 = "0f33wqxqbfygxypf348jf1fiscac161wf2xvnh8zwdd3rq5yybl0";
     };
   }
-  {
-    name = "racket.kak";
-    src =
-      (builtins.fetchTree {
-        type = "git";
-        url = "https://bitbucket.org/KJ_Duncan/kakoune-racket.kak.git";
-        rev = "e397042009b46916ff089d79166ec0e8ca813a18";
-        narHash = "sha256-IcxFmvG0jqpMCG/dT9crVRgPgMGKkic6xwrnW5z4+bc=";
-      })
-      + "/rc";
-  }
   rec {
     name = "kakoune-mirror";
     src =
