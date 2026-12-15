@@ -624,11 +624,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796820200,
-        "narHash": "sha256-WNxyY+q143MlNIvhHIbfo+DqrrTQlgwlcrvWqWzATHM=",
+        "lastModified": 1796852501,
+        "narHash": "sha256-hmdm90YUDswSwJG8yiov6opCfc2Z67rMUkaqi44v8so=",
         "owner": "natsukagami",
         "repo": "mpd-mpris",
-        "rev": "69204df7bd0aacb455a2e808a02010292e405567",
+        "rev": "a0468f4ce7151aeff4980bcb11a0be938dbcc99e",
         "type": "github"
       },
       "original": {
