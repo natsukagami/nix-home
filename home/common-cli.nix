@@ -99,6 +99,7 @@
       jq.enable = true;
 
       nushell.enable = true;
+      nushell.loadSessionVariables = true;
     }
 
     # Git stuff

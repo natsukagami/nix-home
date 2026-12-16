@@ -337,7 +337,7 @@ in
           proxyWebsockets = true;
         };
       };
-      environment.systemPackages = [ pkgs.nvtopPackages.amd ];
+      environment.systemPackages = [ pkgs.nvtop ];
     }
     # Vial keyboard
     {
