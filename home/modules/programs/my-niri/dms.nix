@@ -42,15 +42,11 @@ let
     {
       programs.dank-material-shell.plugins = {
         discordVoice.enable = true;
-        amdGpuMonitor.enable = true;
       };
 
       systemd.user.services.dms.Service.Environment = [
         "PATH=/run/current-system/sw/bin/:/etc/profiles/per-user/${config.home.username}/bin/:${
-          lib.makeBinPath (
-            lib.optional cfg.discordVoice.enable pkgs.python3
-            ++ lib.optional cfg.amdGpuMonitor.enable pkgs.amdgpu_top
-          )
+          lib.makeBinPath (lib.optional cfg.discordVoice.enable pkgs.python3)
         }"
       ];
 
@@ -67,10 +63,6 @@ in
       default = null;
     };
     keyboard-backlight-device = lib.mkOption {
-      type = lib.types.nullOr lib.types.str;
-      default = null;
-    };
-    gpu-variant = lib.mkOption {
       type = lib.types.nullOr lib.types.str;
       default = null;
     };
@@ -179,39 +171,7 @@ in
       enableAudioWavelength = true; # Audio visualizer (cava)
       enableCalendarEvents = false; # Calendar integration (khal)
 
-      settings =
-        let
-          inFile = builtins.fromJSON (builtins.readFile ./config.json);
-          updateBarItems =
-            item:
-            if item.id == "amdGpuMonitor:variant_XXXXXXXXXX" then
-              if cfg.gpu-variant == null then
-                [ ]
-              else
-                [
-                  {
-                    id = "amdGpuMonitor:${cfg.gpu-variant}";
-                    enabled = true;
-                  }
-                ]
-            else
-              [ item ];
-          updateBar =
-            bar:
-            if bar.id == "bar1788709374314" then
-
-              bar
-              // {
-                rightWidgets = lib.flatten (builtins.map updateBarItems bar.rightWidgets);
-              }
-
-            else
-              bar;
-          updated = inFile // {
-            barConfigs = builtins.map updateBar inFile.barConfigs;
-          };
-        in
-        updated;
+      settings = builtins.fromJSON (builtins.readFile ./config.json);
     };
   };
 }

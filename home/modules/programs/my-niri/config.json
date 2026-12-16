@@ -2,6 +2,7 @@
   "currentThemeName": "dynamic",
   "radiusStrength": 38,
   "clockFormat": "24h",
+  "motionDuration": 0,
   "blurBorderEnabled": true,
   "blurBorderOpacity": 1,
   "useAutoLocation": true,
@@ -18,6 +19,7 @@
       "showOnLastDisplay": true,
       "position": 1,
       "mode": "compact",
+      "middleClickAction": "close",
       "taskbarAlign": "center",
       "widgetExpansion": "popout",
       "iconSize": 40,
@@ -31,10 +33,12 @@
       "smartAutoHide": false,
       "useOverlayLayer": false,
       "editOnRightClick": false,
+      "showEditWidgetsInContextMenu": true,
       "showOnFullscreen": false,
       "openOnOverview": true,
       "groupByApp": false,
       "separatePinnedAndRunningApps": false,
+      "showRunningApps": true,
       "restoreSpecialWorkspaceOnClick": false,
       "isolateDisplays": false,
       "indicatorStyle": "circle",
@@ -62,19 +66,19 @@
       "order": [],
       "widgets": [
         {
+          "enabled": true,
           "id": "dock_launcher",
-          "widgetId": "dockLauncher",
-          "enabled": true
+          "widgetId": "dockLauncher"
         },
         {
+          "enabled": true,
           "id": "dock_apps",
-          "widgetId": "appsDock",
-          "enabled": true
+          "widgetId": "appsDock"
         },
         {
+          "enabled": true,
           "id": "dock_trash",
-          "widgetId": "dockTrash",
-          "enabled": true
+          "widgetId": "dockTrash"
         }
       ]
     }
@@ -146,6 +150,7 @@
   "matugenTemplateNeovim": true,
   "enableFprint": true,
   "osdPowerProfileEnabled": true,
+  "displayNameMode": "model",
   "barConfigs": [
     {
       "autoHide": false,
@@ -169,6 +174,7 @@
         "weather"
       ],
       "enabled": true,
+      "followInterfaceStyle": false,
       "fontScale": 1,
       "gothCornerRadiusOverride": false,
       "gothCornerRadiusValue": 12,
@@ -208,11 +214,21 @@
         },
         {
           "enabled": true,
-          "id": "cpuUsage"
+          "id": "sysmon",
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ]
+            }
+          ]
         },
         {
           "enabled": true,
-          "id": "battery"
+          "id": "battery",
+          "batteryDirection": "vertical"
         },
         {
           "enabled": true,
@@ -224,26 +240,30 @@
         {
           "model": "MND508ZB1-1",
           "name": "eDP-1"
+        },
+        {
+          "model": "0xD291",
+          "name": "eDP-1"
         }
       ],
       "scrollEnabled": true,
       "scrollXBehavior": "focusWindow",
       "scrollYBehavior": "workspace",
       "shadowIntensity": 25,
-      "showOnLastDisplay": true,
+      "showOnLastDisplay": false,
       "showOnWindowsOpen": false,
       "spacing": 0,
       "squareCorners": true,
       "transparency": 0.6,
       "useOverlayLayer": false,
       "visible": true,
+      "widgetFollowInterfaceStyle": false,
       "widgetOutlineColor": "primary",
       "widgetOutlineEnabled": false,
       "widgetOutlineOpacity": 1,
       "widgetOutlineThickness": 1,
       "widgetTransparency": 0.8,
-      "followInterfaceStyle": false,
-      "widgetFollowInterfaceStyle": false
+      "hideOnLastDisplay": false
     },
     {
       "attachToScreenEdge": false,
@@ -274,6 +294,7 @@
         }
       ],
       "enabled": true,
+      "followInterfaceStyle": false,
       "fontScale": 1,
       "gothCornerRadiusOverride": false,
       "gothCornerRadiusValue": 12,
@@ -318,21 +339,34 @@
         },
         {
           "enabled": true,
-          "id": "cpuUsage"
+          "id": "sysmon",
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ]
+            }
+          ]
         },
         {
           "enabled": true,
-          "id": "memUsage",
-          "minimumWidth": true,
-          "showInGb": false
+          "id": "sysmon",
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "memory",
+              "vals": [
+                "used"
+              ]
+            }
+          ]
         },
         {
           "enabled": true,
-          "id": "amdGpuMonitor:variant_XXXXXXXXXX"
-        },
-        {
-          "enabled": true,
-          "id": "battery"
+          "id": "battery",
+          "batteryDirection": "vertical"
         },
         {
           "enabled": true,
@@ -366,14 +400,13 @@
       "transparency": 0.6,
       "useOverlayLayer": false,
       "visible": true,
+      "widgetFollowInterfaceStyle": false,
       "widgetOutlineColor": "primary",
       "widgetOutlineEnabled": false,
       "widgetOutlineOpacity": 1,
       "widgetOutlineThickness": 1,
       "widgetPadding": 8,
-      "widgetTransparency": 0.8,
-      "followInterfaceStyle": false,
-      "widgetFollowInterfaceStyle": false
+      "widgetTransparency": 0.8
     }
   ],
   "builtInPluginSettings": {
@@ -390,5 +423,5 @@
       "trigger": "?"
     }
   },
-  "configVersion": 42
+  "configVersion": 51
 }
