@@ -156,7 +156,7 @@ in
       input.mouse = {
         accel-profile = "flat";
       };
-      input.warp-mouse-to-focus.enable = false;
+      input.warp-mouse-to-focus.enable = true;
       input.focus-follows-mouse = {
         enable = true;
         max-scroll-amount = "0%";
@@ -342,6 +342,16 @@ in
             { title = "Extension: .*Bitwarden.*"; }
             { app-id = "Rofi"; }
           ];
+        }
+
+        # Zoom pop-up sub-windows (keep main dashboard and meeting windows tiled)
+        {
+          matches = [ { app-id = "^(zoom|us\\.zoom\\.Zoom)$"; } ];
+          excludes = [
+            { title = "^Zoom Workplace - "; }
+            { title = "^(Zoom )?(Meeting|Webinar|ミーティング|ウェビナー)$"; }
+          ];
+          open-floating = true;
         }
 
         # Limusic
