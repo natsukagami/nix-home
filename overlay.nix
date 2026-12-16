@@ -145,6 +145,21 @@ let
         ];
       }
     );
+
+    # https://github.com/NixOS/nixpkgs/issues/602751
+    swayfx-unwrapped = prev.swayfx-unwrapped.overrideAttrs (
+      finalAttrs: prevAttrs: {
+        patches =
+          (prevAttrs.patches or [ ])
+          ++ final.lib.optional (prevAttrs.version == "0.6.1") (
+            final.fetchpatch2 {
+              name = "handle-libinput-config-scroll-circular.patch";
+              url = "https://github.com/swaywm/sway/commit/1652c54b73f67df17b7b4ab0b0f7048204aa8104.patch?full_index=1";
+              hash = "sha256-BZGG0e9vTwCNe1j5J0QUA7wKfqxSEz3w5OH8PgvIL+k=";
+            }
+          );
+      }
+    );
   };
 in
 [
