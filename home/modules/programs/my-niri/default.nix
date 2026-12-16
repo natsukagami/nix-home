@@ -424,6 +424,7 @@ in
         with config.lib.niri.actions;
         let
           move-column-to-workspace = workspace: { move-column-to-workspace = workspace; };
+          focus-workspace = workspace: { focus-workspace = workspace; };
         in
         {
           # Mod-Shift-/, which is usually the same as Mod-?,
