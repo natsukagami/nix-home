@@ -48,7 +48,10 @@ let
     '';
 in
 {
-  imports = [ ./dms.nix ];
+  imports = [
+    ./dms.nix
+    ./power-saver.nix
+  ];
   options.programs.my-niri = {
     enable = lib.mkEnableOption "My own niri configuration";
 

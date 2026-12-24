@@ -15,6 +15,7 @@ let
     options = [
       "subvol=${name}"
       "compress=zstd"
+      "noatime"
     ];
   };
 in

@@ -42,6 +42,8 @@ in
         background-opacity = "0.85";
         background-blur = true;
 
+        config-file = "?${config.xdg.configHome}/ghostty/power-saver.conf";
+
         app-notifications = "no-clipboard-copy,no-config-reload";
       };
     })

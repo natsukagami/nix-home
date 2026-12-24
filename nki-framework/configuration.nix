@@ -53,6 +53,52 @@
   # powerManagement.powertop.enable = true;
   services.logind.settings.Login.HandleLidSwitch = "sleep";
 
+  # Re-enable eDP Panel Self Refresh (overrides nixos-hardware's 6.x workaround for drm/amd#3647).
+  # If any display stutter/flicker occurs, set hardware.amdgpu.dcDebugMask.disablePsrSu = true;
+  hardware.amdgpu.dcDebugMask.disablePsr = false;
+
+  # Disable hardware PMU hard-lockup detector to save ~0.1-0.3W
+  boot.kernel.sysctl."kernel.nmi_watchdog" = 0;
+
+  # Quieter fan curve for Framework 13 (AMD Ryzen 7 7840U, TjMax 100°C)
+  hardware.fw-fanctrl.settings = {
+    defaultStrategy = "quiet";
+    strategies.quiet = {
+      fanSpeedUpdateFrequency = 5;
+      movingAverageInterval = 45;
+      speedCurve = [
+        {
+          temp = 0;
+          speed = 0;
+        }
+        {
+          temp = 55;
+          speed = 0;
+        }
+        {
+          temp = 68;
+          speed = 15;
+        }
+        {
+          temp = 75;
+          speed = 28;
+        }
+        {
+          temp = 82;
+          speed = 50;
+        }
+        {
+          temp = 90;
+          speed = 85;
+        }
+        {
+          temp = 95;
+          speed = 100;
+        }
+      ];
+    };
+  };
+
   # Printing
   services.printing.drivers = with pkgs; [ epfl-cups-drivers ];
 

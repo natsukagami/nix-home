@@ -17,7 +17,7 @@ let
     "wpblur"
     "windowrules"
     "input"
-  ];
+  ] ++ lib.optionals config.programs.my-niri.powerSaver.enable [ "power-saver" ];
 
   createFilesToInclude =
     let

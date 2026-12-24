@@ -48,6 +48,12 @@
   });
   programs.my-niri.dms.backlight-device = "backlight:amdgpu_bl1";
   programs.my-niri.dms.keyboard-backlight-device = "leds:framework_laptop::kbd_backlight";
+  programs.my-niri.powerSaver.outputs = {
+    "eDP-1" = {
+      mode = "2880x1920@60.000";
+      normalMode = "2880x1920@120.000";
+    };
+  };
   programs.niri.settings = {
     input.mouse = lib.mkForce {
       # Make M575 fast for now
