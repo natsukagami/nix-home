@@ -7,4 +7,5 @@ final: prev: {
   libopusenc = final.callPackage ./libopusenc.nix { };
   tnotify = final.callPackage ./tnotify.nix { };
   limusic = final.callPackage ./limusic.nix { };
+  writeFishApplication = final.callPackage ./write-fish-application.nix { };
 }

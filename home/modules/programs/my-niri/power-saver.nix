@@ -52,28 +52,15 @@ let
 
   niriPackage = osConfig.programs.niri.package or pkgs.niri;
 
-  runtimeInputs = [
-    pkgs.coreutils
-    pkgs.glib
-    pkgs.power-profiles-daemon
-    niriPackage
-  ];
-
-  runtimePath = lib.concatMapStringsSep " " (p: escapeFishArg "${lib.getBin p}/bin") runtimeInputs;
-
-  watcherScript = pkgs.writeTextFile {
+  watcherScript = pkgs.writeFishApplication {
     name = "niri-power-saver";
-    executable = true;
-    destination = "/bin/niri-power-saver";
-    meta.mainProgram = "niri-power-saver";
-    checkPhase = ''
-      HOME="$TMPDIR" ${lib.getExe pkgs.fish} --no-config --no-execute "$target"
-    '';
+    runtimeInputs = [
+      pkgs.coreutils
+      pkgs.glib
+      pkgs.power-profiles-daemon
+      niriPackage
+    ];
     text = ''
-      #!${lib.getExe pkgs.fish} --no-config
-
-      set -gx PATH ${runtimePath} $PATH
-
       set -l config_home "$HOME/.config"
       if set -q XDG_CONFIG_HOME; and test -n "$XDG_CONFIG_HOME"
           set config_home "$XDG_CONFIG_HOME"
